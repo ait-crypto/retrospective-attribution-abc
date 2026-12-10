@@ -1,8 +1,10 @@
+# Demo for retrospective attribution for issuer-hiding attribute-based credentials
+
 ## Installation and Usage
 
 ### Requirements
 
-- Python 3.8 or later
+- Python 3.12 or later
 - `pymcl` (Python bindings for the MCL pairing-based cryptographic library)
 
 ### Running the Demo
