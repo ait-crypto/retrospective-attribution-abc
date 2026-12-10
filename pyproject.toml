@@ -7,3 +7,9 @@ requires-python = ">=3.12"
 dependencies = [
     "pymcl>=1.0.2",
 ]
+
+[dependency-groups]
+dev = [
+    "bandit>=1.9.4",
+    "ruff>=0.17.6",
+]
