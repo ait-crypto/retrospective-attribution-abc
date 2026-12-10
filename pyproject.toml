@@ -1,7 +1,7 @@
 [project]
 name = "retrospective-attribution-abc"
 version = "0.1.0"
-description = "Add your description here"
+description = "Demo for Attribute-based Credentials system, issuer-hiding, with retrospective attribution."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
