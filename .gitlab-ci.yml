@@ -1,0 +1,67 @@
+variables:
+  UV_VERSION: "0.5"
+  PYTHON_VERSION: "3.12"
+  BASE_LAYER: bookworm-slim
+  # GitLab CI creates a separate mountpoint for the build directory,
+  # so we need to copy instead of using hard links.
+  UV_LINK_MODE: copy
+  # PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  # PYTEST_COVERAGE_THRESHOLD: "25"
+  # FLAKE8_MAX_LINE_LENGTH: 88
+
+image:
+  name: ghcr.io/astral-sh/uv:$UV_VERSION-python$PYTHON_VERSION-$BASE_LAYER
+  pull_policy: [always, if-not-present]
+
+stages:
+  - simple_test
+  # - test
+  - code_quality
+  - security
+  # - style
+  # - docs
+  # - build
+
+cache:
+  policy: pull-push
+  paths:
+    - .venv/
+#     - .cache/pip
+
+before_script:
+  - apt-get update
+  - apt-get install -y --no-install-recommends build-essential python3-dev libssl-dev libffi-dev git
+
+example_execution:
+  stage: simple_test
+  script:
+    - uv run demo.py
+
+# Pytest:
+#   stage: test
+#   script:
+#     - pytest --version
+#     - pytest --cov --cov-fail-under=${PYTEST_COVERAGE_THRESHOLD} --cov-report xml --color=yes .
+#   artifacts:
+#     paths:
+#       - .coverage
+
+Ruff:
+  stage: code_quality
+  allow_failure: true
+  script:
+    - uv run ruff --version
+    - uv run ruff check
+
+# MyPy:
+#   stage: style
+#   script:
+#     - mypy --version
+#     - mypy --install-types --non-interactive --ignore-missing-imports --allow-subclassing-any --explicit-package-bases --strict .
+
+Bandit:
+  stage: security
+  allow_failure: true
+  script:
+    - uv run bandit --version
+    - uv run bandit --verbose --recursive . -x "./ruff_cache/*,./.venv/*"

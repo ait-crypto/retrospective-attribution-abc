@@ -1,0 +1,15 @@
+[project]
+name = "retrospective-attribution-abc"
+version = "0.1.0"
+description = "Demo for Attribute-based Credentials system, issuer-hiding, with retrospective attribution."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pymcl>=1.0.2",
+]
+
+[dependency-groups]
+dev = [
+    "bandit>=1.9.4",
+    "ruff>=0.17.6",
+]
